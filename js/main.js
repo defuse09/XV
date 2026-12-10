@@ -9,6 +9,23 @@ const countdownElements = {
 };
 const countdownNote = document.querySelector("#countdown-note");
 
+const welcomeOverlay = document.querySelector("#welcome-overlay");
+const openInvitationButton = document.querySelector("#open-invitation");
+
+openInvitationButton.addEventListener("click", () => {
+  openInvitationButton.disabled = true;
+  welcomeOverlay.classList.add("is-closing");
+});
+
+welcomeOverlay.addEventListener("transitionend", (event) => {
+  if (event.propertyName !== "opacity" || !welcomeOverlay.classList.contains("is-closing")) {
+    return;
+  }
+
+  document.body.classList.remove("welcome-open");
+  welcomeOverlay.remove();
+});
+
 function updateCountdown() {
   const remaining = eventDate.getTime() - Date.now();
 

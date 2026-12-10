@@ -27,6 +27,61 @@ body {
   line-height: 1.65;
 }
 
+body.welcome-open {
+  overflow: hidden;
+}
+
+.welcome-overlay {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgba(166, 78, 104, .28), transparent 42%),
+    radial-gradient(ellipse at 20% 85%, rgba(132, 59, 82, .2), transparent 45%),
+    linear-gradient(135deg, #211b20, #392b38 55%, #2b2029);
+  color: #fff;
+  inset: 0;
+  text-align: center;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+
+.welcome-overlay::before {
+  position: absolute;
+  width: min(78vw, 34rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 50%;
+  content: "";
+  box-shadow: 0 0 0 2rem rgba(255, 255, 255, .025), 0 0 0 5rem rgba(255, 255, 255, .02);
+  pointer-events: none;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-overlay .eyebrow {
+  color: #f4dce4;
+}
+
+.welcome-overlay h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(3rem, 12vw, 6rem);
+  letter-spacing: -.04em;
+}
+
+.welcome-overlay.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 a {
   color: inherit;
 }
@@ -421,6 +476,22 @@ a:focus-visible {
   color: var(--muted);
   font-size: .76rem;
   text-align: center;
+}
+
+.qr-section {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.qr-section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.invitation-qr {
+  display: block;
+  width: min(240px, 100%);
+  height: auto;
 }
 
 .footer {

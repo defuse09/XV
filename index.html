@@ -12,7 +12,15 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="welcome-open">
+  <section class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-content">
+      <p class="eyebrow">Una noche para recordar</p>
+      <h1 id="welcome-title">Mis 15 Bianca</h1>
+      <button class="button button-light" id="open-invitation" type="button" autofocus>Abrir invitación</button>
+    </div>
+  </section>
+
   <header class="hero" id="inicio">
     <nav class="site-nav" aria-label="Navegación principal">
       <a class="brand" href="#inicio">Mis quince</a>
@@ -124,6 +132,18 @@
           <p class="form-note">Este formulario es una maqueta: la respuesta se valida en esta página, pero todavía no se envía a ningún lugar.</p>
         </form>
       </div>
+    </section>
+
+    <section class="qr-section section-wrap" aria-labelledby="qr-title">
+      <p class="eyebrow">Comparte la invitación</p>
+      <h2 id="qr-title">Escanea el código QR</h2>
+      <img
+        class="invitation-qr"
+        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https%3A%2F%2Fdefuse09.github.io%2FXV%2F"
+        alt="Código QR para abrir la invitación de Bianca"
+        width="240"
+        height="240"
+      >
     </section>
   </main>
 
