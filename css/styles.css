@@ -64,6 +64,11 @@ body.welcome-open {
 .welcome-content {
   position: relative;
   z-index: 1;
+  width: min(700px, 100%);
+}
+
+.welcome-copy {
+  min-width: 0;
 }
 
 .welcome-overlay .eyebrow {
@@ -71,8 +76,8 @@ body.welcome-open {
 }
 
 .welcome-overlay h1 {
-  margin: 0 0 2rem;
-  font-size: clamp(3rem, 12vw, 6rem);
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.5rem, 8vw, 5rem);
   letter-spacing: -.04em;
 }
 
@@ -478,20 +483,17 @@ a:focus-visible {
   text-align: center;
 }
 
-.qr-section {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-}
-
-.qr-section h2 {
-  margin-bottom: 1.5rem;
-}
-
 .invitation-qr {
+  position: absolute;
+  z-index: 1;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vh, 2rem);
   display: block;
-  width: min(240px, 100%);
+  width: clamp(110px, 12vw, 140px);
   height: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .footer {
@@ -536,6 +538,10 @@ a:focus-visible {
 }
 
 @media (max-width: 420px) {
+  .welcome-overlay h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
   .site-nav {
     width: calc(100% - 2rem);
   }
