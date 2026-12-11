@@ -85,6 +85,7 @@ rsvpForm.addEventListener("submit", async (event) => {
     attendance,
     menu: attendance === "yes" ? formData.get("menu") : "",
     dietaryNeeds: attendance === "yes" ? formData.get("dietaryNeeds") : "",
+    song: attendance === "yes" ? formData.get("song") : "",
   };
 
   submitButton.disabled = true;
