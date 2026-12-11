@@ -58,6 +58,8 @@ const attendanceSelect = document.querySelector("#attendance");
 const attendingDetails = document.querySelector("#attending-details");
 const menuSelect = document.querySelector("#menu");
 const formMessage = document.querySelector("#form-message");
+const submitButton = rsvpForm.querySelector('button[type="submit"]');
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxKsR2SikY7spTGTOxXUtdVXy2ev64C9YLoE_g5kRUvXisECoof2mb0hz7NCLhvUHv/exec";
 
 function updateAttendingFields() {
   const isAttending = attendanceSelect.value === "yes";
@@ -67,16 +69,51 @@ function updateAttendingFields() {
 
 attendanceSelect.addEventListener("change", updateAttendingFields);
 
-rsvpForm.addEventListener("submit", (event) => {
+rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   if (!rsvpForm.reportValidity()) {
     return;
   }
 
-  const guestName = document.querySelector("#guest-name").value.trim();
-  const isAttending = attendanceSelect.value === "yes";
-  formMessage.textContent = isAttending
-    ? `¡Gracias, ${guestName}! Tu respuesta quedó lista en esta demostración.`
-    : `Gracias por avisarnos, ${guestName}. ¡Te vamos a extrañar!`;
+  const formData = new FormData(rsvpForm);
+  const attendance = formData.get("attendance");
+  const guestName = formData.get("name").trim();
+  const payload = {
+    name: guestName,
+    email: formData.get("email"),
+    attendance,
+    menu: attendance === "yes" ? formData.get("menu") : "",
+    dietaryNeeds: attendance === "yes" ? formData.get("dietaryNeeds") : "",
+  };
+
+  submitButton.disabled = true;
+  formMessage.textContent = "";
+
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8",
+      },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "ok") {
+      throw new Error(`RSVP submission failed with status ${response.status}`);
+    }
+
+    const isAttending = attendance === "yes";
+    formMessage.textContent = isAttending
+      ? `¡Gracias, ${guestName}! Tu respuesta quedó registrada.`
+      : `Gracias por avisarnos, ${guestName}. ¡Te vamos a extrañar!`;
+    rsvpForm.reset();
+    updateAttendingFields();
+  } catch (error) {
+    console.error("No se pudo enviar la respuesta de asistencia.", error);
+    formMessage.textContent = "No pudimos enviar tu respuesta. Por favor, intentá nuevamente.";
+  } finally {
+    submitButton.disabled = false;
+  }
 });
