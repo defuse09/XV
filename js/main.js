@@ -61,6 +61,31 @@ const formMessage = document.querySelector("#form-message");
 const submitButton = rsvpForm.querySelector('button[type="submit"]');
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxKsR2SikY7spTGTOxXUtdVXy2ev64C9YLoE_g5kRUvXisECoof2mb0hz7NCLhvUHv/exec";
 
+async function loadSpotifyLink() {
+  const spotifyLink = document.querySelector("#spotify-link");
+
+  try {
+    const response = await fetch(SCRIPT_URL);
+    if (!response.ok) {
+      throw new Error(`Spotify URL request failed with status ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (typeof data.spotifyUrl !== "string") {
+      return;
+    }
+
+    const spotifyUrl = new URL(data.spotifyUrl);
+    if (spotifyUrl.protocol === "http:" || spotifyUrl.protocol === "https:") {
+      spotifyLink.href = spotifyUrl.href;
+    }
+  } catch (error) {
+    console.error("No se pudo cargar el enlace de Spotify.", error);
+  }
+}
+
+loadSpotifyLink();
+
 function updateAttendingFields() {
   const isAttending = attendanceSelect.value === "yes";
   attendingDetails.hidden = !isAttending;

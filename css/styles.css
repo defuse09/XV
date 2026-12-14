@@ -397,6 +397,20 @@ h2 {
   font-weight: 600;
 }
 
+.album-section {
+  background: var(--blush);
+}
+
+.album-section .section-wrap > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+  color: var(--muted);
+}
+
+.album-section .button-dark {
+  width: auto;
+}
+
 .rsvp-section {
   padding: 5.5rem 1.5rem;
   background: var(--blush);
